@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="body"]
+albedo_color = Color(0.25, 0.25, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="nose"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="box_body"]
+material = SubResource("body")
+size = Vector3(1.1, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="box_legs"]
+material = SubResource("nose")
+size = Vector3(0.9, 0.45, 0.35)
+
+[sub_resource type="BoxMesh" id="box_head"]
+material = SubResource("body")
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="BoxMesh" id="box_snout"]
+material = SubResource("nose")
+size = Vector3(0.3, 0.2, 0.22)
+
+[node name="Dog" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.65, 0)
+mesh = SubResource("box_body")
+
+[node name="Legs" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.22, 0)
+mesh = SubResource("box_legs")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1, 0)
+mesh = SubResource("box_head")
+
+[node name="Snout" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.92, 0)
+mesh = SubResource("box_snout")

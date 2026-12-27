@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://view/main.gd" id="main"]
+[ext_resource type="Script" path="res://view/ground_draw.gd" id="ground_draw"]
+[ext_resource type="PackedScene" path="res://scenes/duck.tscn" id="duck"]
+[ext_resource type="PackedScene" path="res://scenes/dog.tscn" id="dog"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.2, 0.21, 0.22, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.35
+
+[sub_resource type="StandardMaterial3D" id="field_material"]
+albedo_color = Color(0.36, 0.38, 0.36, 1)
+
+[sub_resource type="PlaneMesh" id="field_mesh"]
+material = SubResource("field_material")
+
+[sub_resource type="StandardMaterial3D" id="exit_material"]
+albedo_color = Color(0.3, 0.75, 0.45, 1)
+
+[sub_resource type="CylinderMesh" id="exit_mesh"]
+material = SubResource("exit_material")
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="reed_material"]
+transparency = 1
+albedo_color = Color(0.2, 0.5, 0.15, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="ground_draw_material"]
+render_priority = -1
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[node name="Main" type="Node3D"]
+script = ExtResource("main")
+reed_material = SubResource("reed_material")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-60, -100, 0)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+current = true
+
+[node name="Field" type="MeshInstance3D" parent="."]
+mesh = SubResource("field_mesh")
+
+[node name="Exit" type="MeshInstance3D" parent="."]
+mesh = SubResource("exit_mesh")
+
+[node name="Reeds" type="Node3D" parent="."]
+
+[node name="GroundDraw" type="MeshInstance3D" parent="."]
+material_override = SubResource("ground_draw_material")
+cast_shadow = 0
+script = ExtResource("ground_draw")
+
+[node name="Duck" parent="." instance=ExtResource("duck")]
+
+[node name="Dog" parent="." instance=ExtResource("dog")]
+
+[node name="DogLabel" type="Label3D" parent="."]
+pixel_size = 0.01
+font_size = 64
+outline_size = 16
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Message" type="Label" parent="Hud"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+theme_override_font_sizes/font_size = 40
+theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="Hud"]
+offset_left = 16.0
+offset_top = 12.0
+text = "WASD / arrows: move    Shift: run (noisy)    R: restart    V: debug view"
